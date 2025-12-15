@@ -15,7 +15,7 @@ Description: The Lunar Base ABM integrates concepts from complexity
  using NASA’s TLX methodology while accounting for the psychological stress
  that accompanies working in extreme environments.
  
-Last Updated: 11/13/2025
+Last Updated: 12/14/2025
 """
 
 from mesa import Agent
@@ -199,13 +199,13 @@ class Astronaut(Agent):
             self.move_towards_base()
         
 
-    # Astronaut sleep function to increase pyschological and physical health
+    # Astronaut sleep function to increase psychological and physical health
     # Calculate well_being_score         
     def sleep(self):
         # Astronaut sleeps; applies recovery and possible sleep-deprivation penalty
 
         # Base recovery (existing logic)
-        self.coping_capacity = min(1.0, self.coping_capacity + 0.10)
+        self.coping_capacity = min(1.0, self.coping_capacity + 0.05)
         self.physical_health = min(1.0, self.physical_health + 0.10)
         
     
@@ -320,7 +320,7 @@ class Astronaut(Agent):
                      
         # If no air, decrease health   
         else:
-            self.physical_health -= 0.01
+            self.physical_health -= 1.0
     
     
     # The functions (move_towards_base, calculate_next_step, calculate distance) 
@@ -415,7 +415,7 @@ class Astronaut(Agent):
                 except Exception:
                     pass
                 return
-                # --- Early death handling (one-shot bereavement trigger) ---
+
         death_condition = (
             self.physical_health <= 0.0 or
             (self.location == 'moon' and getattr(self.moon_base, 'energy', 1.0) <= 0.0) or
@@ -471,7 +471,7 @@ class Astronaut(Agent):
         
         # Calculate emotional penalty
         affect_score = self.compute_affect()
-        # stochastic triangular distribution up to 30% performance drop
+        # stochastic triangular distribution of affect_score
         self.emotional_penalty = random.triangular(0.0001, affect_score, affect_score)
         
         # Start of Astronaut activity schedule on the moon
@@ -496,7 +496,7 @@ class Astronaut(Agent):
                         partner = partner_candidates[0] if partner_candidates else _PartnerProxy()
                     
                         # Coping capacity automatically decreases for unexpected events
-                        self.coping_capacity = self.coping_capacity - 0.2
+                        self.coping_capacity = self.coping_capacity - 0.05
                         self.clamp_coping_capacity()
                         
                         # Skill check for performing non-eva troubleshooting activities
@@ -530,41 +530,41 @@ class Astronaut(Agent):
                             # Update tension and coping capacity based on partner personality type
                             if (self.personality_type == 1 and partner.personality_type == 4):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 4 and partner.personality_type == 1):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 2 and partner.personality_type == 3):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 3 and partner.personality_type == 2):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 1 and partner.personality_type == 3):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 3 and partner.personality_type == 1):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 2 and partner.personality_type == 4):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 4 and partner.personality_type == 2):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             else: 
                                 #self.tension = self.tension + 0.025
                                 #self.coping_capacity = self.coping_capacity - 0.005
                                 self.tension = self.tension + random.uniform(0,0.05)
-                                self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                                self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                                 
                             self.clamp_coping_capacity()
                             self.clamp_tension()
@@ -616,39 +616,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                         
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -703,39 +703,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -765,39 +765,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -835,39 +835,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -905,39 +905,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -981,39 +981,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                         
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1084,39 +1084,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1148,39 +1148,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                         
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1225,39 +1225,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                                 
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                                 
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1298,7 +1298,7 @@ class Astronaut(Agent):
             # Hour 15: Personal Time
             # Increases coping capacity and physical health
             if self.model.time_of_day == 15:
-                self.coping_capacity = self.coping_capacity + 0.01
+                self.coping_capacity = self.coping_capacity + 0.05
                 self.clamp_coping_capacity()
                 self.physical_health = min(self.physical_health + 0.01, 1.0)
                 
@@ -1348,7 +1348,7 @@ class Astronaut(Agent):
                         partner = partner_candidates[0] if partner_candidates else _PartnerProxy()
                     
                         # Coping capacity automatically decreases for unexpected events
-                        self.coping_capacity = self.coping_capacity - 0.2
+                        self.coping_capacity = self.coping_capacity - 0.05
                         self.clamp_coping_capacity()
                         
                         # Skill check for performing non-eva troubleshooting activities
@@ -1382,39 +1382,39 @@ class Astronaut(Agent):
                             # Update tension and coping capacity based on partner personality type
                             if (self.personality_type == 1 and partner.personality_type == 4):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 4 and partner.personality_type == 1):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 2 and partner.personality_type == 3):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 3 and partner.personality_type == 2):
                                 self.tension = self.tension - 0.05
-                                self.coping_capacity = self.coping_capacity + 0.01
+                                self.coping_capacity = self.coping_capacity + 0.05
                                     
                             elif (self.personality_type == 1 and partner.personality_type == 3):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 3 and partner.personality_type == 1):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 2 and partner.personality_type == 4):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             elif (self.personality_type == 4 and partner.personality_type == 2):
                                 self.tension = self.tension + 0.05
-                                self.coping_capacity = self.coping_capacity - 0.01
+                                self.coping_capacity = self.coping_capacity - 0.05
                                     
                             else: 
                                 self.tension = self.tension + random.uniform(0,0.05)
-                                self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                                self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                                 
                             self.clamp_coping_capacity()
                             self.clamp_tension()
@@ -1466,39 +1466,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                         
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1555,39 +1555,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1618,39 +1618,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1689,39 +1689,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1758,39 +1758,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -1834,39 +1834,39 @@ class Astronaut(Agent):
                          # Update tension and coping capacity based on partner personality type
                          if (self.personality_type == 1 and partner.personality_type == 4):
                              self.tension = self.tension - 0.05
-                             self.coping_capacity = self.coping_capacity + 0.01
+                             self.coping_capacity = self.coping_capacity + 0.05
                              
                          elif (self.personality_type == 4 and partner.personality_type == 1):
                              self.tension = self.tension - 0.05
-                             self.coping_capacity = self.coping_capacity + 0.01
+                             self.coping_capacity = self.coping_capacity + 0.05
                              
                          elif (self.personality_type == 2 and partner.personality_type == 3):
                              self.tension = self.tension - 0.05
-                             self.coping_capacity = self.coping_capacity + 0.01
+                             self.coping_capacity = self.coping_capacity + 0.05
                              
                          elif (self.personality_type == 3 and partner.personality_type == 2):
                              self.tension = self.tension - 0.05
-                             self.coping_capacity = self.coping_capacity + 0.01
+                             self.coping_capacity = self.coping_capacity + 0.05
                              
                          elif (self.personality_type == 1 and partner.personality_type == 3):
                              self.tension = self.tension + 0.05
-                             self.coping_capacity = self.coping_capacity - 0.01
+                             self.coping_capacity = self.coping_capacity - 0.05
                              
                          elif (self.personality_type == 3 and partner.personality_type == 1):
                              self.tension = self.tension + 0.05
-                             self.coping_capacity = self.coping_capacity - 0.01
+                             self.coping_capacity = self.coping_capacity - 0.05
                              
                          elif (self.personality_type == 2 and partner.personality_type == 4):
                              self.tension = self.tension + 0.05
-                             self.coping_capacity = self.coping_capacity - 0.01
+                             self.coping_capacity = self.coping_capacity - 0.05
                              
                          elif (self.personality_type == 4 and partner.personality_type == 2):
                              self.tension = self.tension + 0.05
-                             self.coping_capacity = self.coping_capacity - 0.01
+                             self.coping_capacity = self.coping_capacity - 0.05
                              
                          else: 
                              self.tension = self.tension + random.uniform(0,0.05)
-                             self.coping_capacity = self.coping_capacity - random.uniform(0,0.01) 
+                             self.coping_capacity = self.coping_capacity - random.uniform(0,0.05) 
                              
                          self.clamp_coping_capacity()
                          self.clamp_tension()
@@ -1931,39 +1931,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                         
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -2006,39 +2006,39 @@ class Astronaut(Agent):
                         # Update tension and coping capacity based on partner personality type
                         if (self.personality_type == 1 and partner.personality_type == 4):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 1):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 3):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 2):
                             self.tension = self.tension - 0.05
-                            self.coping_capacity = self.coping_capacity + 0.01
+                            self.coping_capacity = self.coping_capacity + 0.05
                             
                         elif (self.personality_type == 1 and partner.personality_type == 3):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 3 and partner.personality_type == 1):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 2 and partner.personality_type == 4):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         elif (self.personality_type == 4 and partner.personality_type == 2):
                             self.tension = self.tension + 0.05
-                            self.coping_capacity = self.coping_capacity - 0.01
+                            self.coping_capacity = self.coping_capacity - 0.05
                             
                         else: 
                             self.tension = self.tension + random.uniform(0,0.05)
-                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.01)
+                            self.coping_capacity = self.coping_capacity - random.uniform(0,0.05)
                             
                         self.clamp_coping_capacity()
                         self.clamp_tension()
@@ -2080,7 +2080,7 @@ class Astronaut(Agent):
             # Hour 15: Personal Time
             # Increases coping capacity and physical health
             if self.model.time_of_day == 15:
-                self.coping_capacity = self.coping_capacity + 0.01
+                self.coping_capacity = self.coping_capacity + 0.05
                 self.clamp_coping_capacity()
                 self.physical_health = min(self.physical_health + 0.01, 1.0)
                 
@@ -2604,6 +2604,7 @@ class Shuttle (Agent):
         # Frequency of earth-to-mars shipments (Earth hours)
         # Earth shipment every 2 months or 1440 hours
         self.shipment_frequency = 1440
+        # self.shipment_frequency = 720
         
         # Astronaut replacement to moon base every 2 months or 1440 hours
         self.base_replacement_frequency = 1440    
