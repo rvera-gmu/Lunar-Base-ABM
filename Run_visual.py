@@ -18,7 +18,7 @@ square kilometers. Output charts include:
 11. Base vs Gateway Energy Levels
 
  
-Last Updated: 11/13/2025
+Last Updated: 12/14/2025
 """
 
 
