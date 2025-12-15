@@ -15,8 +15,9 @@ Description: The Lunar Base ABM integrates concepts from complexity
  using NASA’s TLX methodology while accounting for the psychological stress
  that accompanies working in extreme environments.
  
-Last Updated: 11/13/2025
+Last Updated: 12/14/2025
 """
+
 
 from mesa import Model, DataCollector
 from mesa.time import RandomActivationByType
@@ -349,12 +350,12 @@ def get_synthetic_tlx_score(model):
         model.tlx_weight_coping * (1 - c_scaled) +
         model.tlx_weight_task * task_scaled
     )
-   ''' 
+    '''
     
     # Calibrated Synthetic TLX Score based on Monte Carlo
      
-    mu_1 = 35
-    sd_1 = 9
+    mu_1 = 32
+    sd_1 = 11
     mu_2 = 60
     sd_2 = 12
     
@@ -392,7 +393,7 @@ class Moon(Model):
                  base_durable_prob = random.triangular(0.0001, 0.0008, 0.00045),
                  gateway_durable_prob = random.triangular(0.0001, 0.0008, 0.00045),
                  shuttle_accident_prob = 0.064516,
-                 unexpected_task_prob = 0.01,
+                 unexpected_task_prob = random.random(),
                  learning_rate = 0.85,
                  initial_technology = 0.5,
                  tlx_weight_tension = 0.333,
@@ -1616,8 +1617,8 @@ class Moon(Model):
                     #self.grid.remove_agent(astronaut)  # Ensure it is removed safely
                     astronaut.location = 'gateway'
                     self.grid.place_agent(astronaut, self.gateway.pos)
-            
-        '''
+       '''     
+        
         
 
           
@@ -1647,7 +1648,7 @@ class Moon(Model):
                     self.grid.place_agent(new_astronaut, self.moon_base.pos)
                     self.agent_id += 1
               
-        '''
+        
         # Astronaut gateway replacement
         if self.num_earth_hours % self.shuttle.gateway_replacement_frequency == 0: 
             
@@ -1669,12 +1670,13 @@ class Moon(Model):
                     new_astronaut = Astronaut(self.agent_id, self, self.gateway.pos, self.moon_base, self.gateway, 'gateway')
                     self.schedule.add(new_astronaut)
                     self.agent_id += 1
+        
         '''      
         # Astronaut death test
-        #if self.num_earth_hours == 1008:
-        #    astronauts = [a for a in self.schedule.agents if isinstance(a, Astronaut)]
-        #    astronauts[0].physical_health = 0
-              
+        #if self.num_earth_hours == 1464:
+            #astronauts = [a for a in self.schedule.agents if isinstance(a, Astronaut)]
+            #astronauts[0].physical_health = 0
+        '''      
               
 
             
